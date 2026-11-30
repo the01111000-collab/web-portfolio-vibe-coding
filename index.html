@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="แฟ้มสะสมผลงาน (Portfolio) สำหรับยื่น KMITL">
+    <title>ifolio | Portfolio</title>
+
+    <!-- ฟอนต์: Fredoka + Mitr สำหรับหัวข้อ, Sarabun สำหรับเนื้อหา -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Mitr:wght@400;500;600&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+    <script src="Script.js" defer></script>
+</head>
+<body>
+
+    <!-- ===== Header ===== -->
+    <header class="main-header">
+        <a href="#home" class="logo">
+            <img src="https://assets.mytcas.com/i/logo/016.png" alt="KMITL Logo">
+            <div class="logo-text">
+                <span class="logo-title">ifolio KMITL</span>
+                <span class="logo-sub">Portfolio</span>
+            </div>
+        </a>
+
+        <button class="nav-toggle" id="nav-toggle" aria-label="เปิดเมนู" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav class="navigation" id="navigation">
+            <ul>
+                <li><a href="#home">หน้าแรก</a></li>
+                <li><a href="#about">เกี่ยวกับ</a></li>
+                <!-- [PDF] เมนู SOP: ลบบรรทัดนี้ได้ --><li><a href="#sop">SOP</a></li>
+                <li><a href="#projects">ผลงาน</a></li>
+                <li><a href="#certificates">เกียรติบัตร</a></li>
+                <!-- [PDF] เมนูกิจกรรม: ลบบรรทัดนี้ได้ --><li><a href="#activities">กิจกรรม</a></li>
+                <li><a href="#contact">ติดต่อ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- ===== Hero ===== -->
+        <section id="home" class="hero">
+            <!-- ===== วิดีโอพื้นหลัง: ลบทั้งบล็อกนี้ = กลับเป็นพื้นฟ้าแบบเดิม ===== -->
+            <div class="hero-video" aria-hidden="true">
+                <video autoplay muted loop playsinline preload="auto" poster="poster.jpg">
+                    <source src="KMITL_IT_Drone_Loop_720p_web.mp4" type="video/mp4" media="(max-width: 1280px)">
+                    <source src="KMITL_IT_Drone_Loop_1080p_web.mp4" type="video/mp4">
+                </video>
+            </div>
+            <!-- ===== จบวิดีโอพื้นหลัง ===== -->
+
+            <!-- ฉากหลัง: เมฆและกล่องลอย (สร้างด้วย Script.js) -->
+            <div class="sky" id="sky" aria-hidden="true"></div>
+
+            <div class="container hero-inner">
+                <div class="hero-text">
+                    <p class="eyebrow">Portfolio · ปีการศึกษา 2569</p>
+                    <h1>ธีรเมธ เหลาสุภาพ <span class="nickname">(เปลว)</span></h1>
+                    <div class="hero-card">
+                        <p class="hero-lead">
+                            เว็บไซต์แฟ้มสะสมผลงานสำหรับยื่นสมัครเข้าศึกษา<br>
+                            <strong class="hero-program">วท.บ. เทคโนโลยีสารสนเทศ คณะเทคโนโลยีสารสนเทศ</strong><br>
+                            สถาบันเทคโนโลยีพระจอมเกล้าเจ้าคุณทหารลาดกระบัง
+                        </p>
+                    </div>
+                    <div class="hero-actions">
+                        <a href="#projects" class="btn btn-primary">ดูผลงาน</a>
+                        <a href="#contact" class="btn btn-outline">ติดต่อ</a>
+                    </div>
+                </div>
+
+                <!-- ตัวละคร 3D + แชต -->
+                <div class="hero-play">
+                    <div class="stage" id="av">
+                        <!-- ===== ป้ายคณะหลังตัวละคร: ลบทั้งบล็อกนี้ = กลับเป็นแบบเดิม ===== -->
+                        <div class="fac-sign" aria-hidden="true">
+                            <div class="fac-spin">
+                                <div class="fs-face fs-front">
+                                    <span class="fs-th">คณะเทคโนโลยีสารสนเทศ</span>
+                                    <span class="fs-en">FACULTY OF INFORMATION TECHNOLOGY</span>
+                                </div>
+                                <div class="fs-face fs-back"></div>
+                                <div class="fs-face fs-side fs-l"></div>
+                                <div class="fs-face fs-side fs-r"></div>
+                                <div class="fs-face fs-top"></div>
+                            </div>
+                        </div>
+                        <!-- ===== จบป้ายคณะ ===== -->
+
+                        <div class="plate"></div>
+                        <div class="shadow"></div>
+                        <div class="look"><div class="rig" id="rig"></div></div>
+                        <div class="nt" aria-hidden="true">เปลว</div>
+                        <button type="button" class="hit" id="hit" aria-label="คลิกที่ตัวละคร"></button>
+                        <div class="emotes" role="group" aria-label="ท่าทางของตัวละคร">
+                            <button type="button" class="emote" data-emote="wave" aria-label="โบกมือ" title="โบกมือ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13V6a1.5 1.5 0 0 1 3 0v5M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V6a1.5 1.5 0 0 1 3 0v7c0 4-3 7-7 7-3 0-5-2-6-4l-2-4a1.5 1.5 0 0 1 2.6-1.5L8 13"/></svg></button>
+                            <button type="button" class="emote" data-emote="jump" aria-label="กระโดด" title="กระโดด"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M6 11l6-6 6 6"/></svg></button>
+                            <button type="button" class="emote" data-emote="dance" aria-label="เต้น" title="เต้น"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg></button>
+                            <button type="button" class="emote" data-emote="spin" aria-label="หมุนตัว" title="หมุนตัว"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></button>
+                        </div>
+                    </div>
+
+                    <div class="chat">
+                        <div class="chat-bar"><span class="online" aria-hidden="true"></span>แชตกับเปลว</div>
+                        <div class="chat-log" id="chat-log" aria-live="polite"></div>
+                        <div class="chat-chips" id="chat-chips" role="group" aria-label="คำถามที่ถามได้"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container stats">
+                <div class="stat"><span class="stat-num" id="stat-projects">0</span><span class="stat-label">ผลงาน</span></div>
+                <div class="stat"><span class="stat-num" id="stat-certs">0</span><span class="stat-label">เกียรติบัตร</span></div>
+                <div class="stat"><span class="stat-num" id="stat-skills">6</span><span class="stat-label">ทักษะ</span></div>
+            </div>
+        </section>
+
+        <!-- ===== About ===== -->
+        <section id="about" class="section">
+            <div class="container">
+                <div class="section-head">
+                    <p class="eyebrow">About</p>
+                    <h2>เกี่ยวกับข้าพเจ้า</h2>
+                </div>
+
+                <div class="about-grid">
+                    <div class="card about-card">
+                        <h3>ประวัติโดยย่อ</h3>
+                        <p>
+                            ผมชื่อ ธีรเมธ เหลาสุภาพ (เปลว) นักเรียนชั้น ม.6 โรงเรียนราชดำริ สนใจด้านเทคโนโลยีสารสนเทศ
+                            เริ่มจากการสร้างเกม Roblox ด้วย AI แล้วพบว่ายังอธิบายโค้ดของตัวเองไม่ได้
+                            จึงเริ่มศึกษาการเขียนโปรแกรมอย่างจริงจัง จนสร้างโปรแกรมสแกนเครือข่ายภายในบ้านด้วย Python
+                            และ NPC ครูวิชาการที่ตอบผู้เล่นด้วย AI ในเกม Roblox
+                            ผมอยากเข้าศึกษาที่คณะเทคโนโลยีสารสนเทศ สจล. เพื่อเรียนรู้ให้เข้าใจลึกกว่าการพึ่งพา AI
+                        </p>
+                        <dl class="info-list">
+                            <div><dt>โรงเรียน</dt><dd>โรงเรียนราชดำริ กรุงเทพมหานคร</dd></div>
+                            <!-- [PDF] เดิมเขียนว่า: หลักสูตรแกนกลาง (สามัญ) -->
+                            <div><dt>หลักสูตร</dt><dd>หลักสูตรแกนกลาง สายวิทย์-คณิต</dd></div>
+                            <div><dt>ปีการศึกษา</dt><dd>2569</dd></div>
+                            <div><dt>GPAX</dt><dd><strong class="gpax">3.25</strong> (4 ภาคเรียน)</dd></div>
+                            <div><dt>สาขาที่สมัคร</dt><dd>วท.บ. เทคโนโลยีสารสนเทศ (หลักสูตรภาษาไทย ภาคปกติ)<br>คณะเทคโนโลยีสารสนเทศ วิทยาเขตลาดกระบัง</dd></div>
+                        </dl>
+                    </div>
+
+                    <div class="card">
+                        <h3>ทักษะ</h3>
+                        <ul class="skill-list" id="skill-list">
+                            <li><strong>Python</strong><span>Network Scanner</span></li>
+                            <li><strong>Luau</strong><span>H2O AI Teacher NPC</span></li>
+                            <li><strong>Networking</strong><span>IP, Ping, Port, TTL</span></li>
+                            <li><strong>Prompt Engineering</strong><span>System prompt ของ H2O · Google AI</span></li>
+                            <li><strong>HTML</strong><span>เว็บพอร์ตโฟลิโอนี้</span></li>
+                            <li><strong>CSS</strong><span>เว็บพอร์ตโฟลิโอนี้</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- ===== [PDF] ประวัติการศึกษา: ลบทั้งบล็อกนี้ได้ ===== -->
+                <div class="card edu-card">
+                    <h3>ประวัติการศึกษา</h3>
+                    <ol class="edu-list">
+                        <li>
+                            <span class="edu-level">ม.1 – ม.6</span>
+                            <div>
+                                <h4>โรงเรียนราชดำริ</h4>
+                                <p>หลักสูตรแกนกลาง สายวิทย์-คณิต</p>
+                            </div>
+                            <span class="edu-gpa">GPAX <b>3.25</b></span>
+                        </li>
+                        <li>
+                            <span class="edu-level">ป.4 – ป.6</span>
+                            <div>
+                                <h4>โรงเรียนศรีเอี่ยมอนุสรณ์</h4>
+                                <p>ระดับประถมศึกษา</p>
+                            </div>
+                            <span class="edu-gpa">เกรดเฉลี่ย <b>3.55</b></span>
+                        </li>
+                    </ol>
+                </div>
+                <!-- ===== จบประวัติการศึกษา ===== -->
+            </div>
+        </section>
+
+        <!-- ===== [PDF] SOP เหตุผลที่สมัคร: ลบทั้งบล็อกนี้ได้ ===== -->
+        <section id="sop" class="section section-sop">
+            <div class="container">
+                <div class="section-head">
+                    <p class="eyebrow">Statement of Purpose</p>
+                    <h2>เส้นทางสู่ IT สจล.</h2>
+                    <p class="section-desc">จากเด็กที่สร้างเกมด้วย AI สู่การอยากเข้าใจทุกบรรทัดของโค้ดตัวเอง</p>
+                </div>
+
+                <ol class="sop-steps">
+                    <li class="card">
+                        <span class="sop-num">1</span>
+                        <h3>จุดเริ่มต้น: สร้างเกมด้วย AI</h3>
+                        <p>ก่อนที่ AI อย่าง ChatGPT จะเข้ามา ผมเขียนได้เพียง HTML และ CSS เล็กน้อย ซึ่งไม่พอที่จะทำตามความฝันตั้งแต่เด็กของผม คือการมีแมพใน Roblox เป็นของตัวเอง แต่เมื่อมี AI ผมเพียงอธิบายสิ่งที่ต้องการ AI ก็เขียนโค้ด ออกแบบ UX/UI และช่วยสร้างโมเดลให้ จนผมสร้างเกมได้ และเริ่มสนใจการเขียนโปรแกรมอย่างจริงจัง</p>
+                    </li>
+                    <li class="card">
+                        <span class="sop-num">2</span>
+                        <h3>จุดเปลี่ยน: อธิบายโค้ดตัวเองไม่ได้</h3>
+                        <p>แต่เมื่อมีคนถามว่าระบบในเกมทำงานอย่างไร ผมกลับอธิบายไม่ได้ เพราะโค้ดเกือบทั้งหมดไม่ได้มาจากความเข้าใจของผมเอง ผมจึงตระหนักได้ว่าผมยังอ่านไม่เข้าใจ แม้แต่โค้ดที่ AI เขียนให้</p>
+                    </li>
+                    <li class="card">
+                        <span class="sop-num">3</span>
+                        <h3>เริ่มเรียนใหม่ตั้งแต่พื้นฐาน</h3>
+                        <p>หลังจากนั้น ผมเริ่มศึกษาการเขียนโค้ดตั้งแต่พื้นฐานอย่างจริงจัง โดยให้ AI เป็นผู้สอนภาษา Python และ Luau และตั้งกฎให้ AI ห้ามเฉลยคำตอบ แต่ให้ใบ้ด้วยการเปรียบเทียบหรือเล่าให้เห็นภาพ เพื่อให้ผมได้คิดและแก้ปัญหาเอง แล้วนำไปต่อยอดได้ จากการเรียนรู้นี้ ผมได้สร้างโปรแกรมสแกนเครือข่ายภายในบ้านด้วย Python และแมพ Roblox ที่มี NPC ตอบโต้ผู้เล่นด้วยระบบ AI โดยใช้ Prompt และกฎที่กำหนดไว้</p>
+                    </li>
+                    <li class="card">
+                        <span class="sop-num">4</span>
+                        <h3>สิ่งที่ได้เรียนรู้: อย่าเชื่อผลลัพธ์ง่าย ๆ</h3>
+                        <p>จากการทำโปรเจกต์เหล่านี้ สิ่งที่ผมได้เรียนรู้มากที่สุดคือการไม่เชื่อผลลัพธ์ง่าย ๆ และต้องทดสอบกับกรณีจริง ตอนทำโปรแกรมสแกนเครือข่าย ผมพบว่าเมื่อส่ง ping ไปที่ IP 192.168.1.222 ซึ่งไม่มีเครื่องอยู่ returncode กลับบอกว่าสำเร็จ (0) เพราะคอมพิวเตอร์ของผมเองตอบกลับมาว่าหาเครื่องนั้นไม่เจอ ผมจึงทดลอง 3 กรณี ได้แก่ Router ที่มีอยู่จริง IP ที่ไม่มีเครื่อง และ IP ที่ไม่ตอบกลับเลย แล้วดูว่าผลลัพธ์แต่ละแบบมีคำว่า bytes, time และ TTL หรือไม่</p>
+                        <div class="sop-test" role="table" aria-label="ผลการทดลอง ping 3 กรณี">
+                            <div class="sop-row sop-head" role="row"><span role="columnheader">กรณี</span><span role="columnheader">bytes</span><span role="columnheader">time</span><span role="columnheader">TTL</span></div>
+                            <div class="sop-row" role="row"><span role="cell">Router ที่มีอยู่จริง</span><span role="cell" class="y">มี</span><span role="cell" class="y">มี</span><span role="cell" class="y">มี</span></div>
+                            <div class="sop-row" role="row"><span role="cell">IP ที่ไม่มีเครื่อง</span><span role="cell" class="y">มี</span><span role="cell" class="n">ไม่มี</span><span role="cell" class="n">ไม่มี</span></div>
+                            <div class="sop-row" role="row"><span role="cell">IP ที่ไม่ตอบกลับ</span><span role="cell" class="y">มี</span><span role="cell" class="y">มี</span><span role="cell" class="n">ไม่มี</span></div>
+                        </div>
+                        <p>ผลคือคำว่า bytes ปรากฏทุกกรณี คำว่า time ปรากฏทุกกรณียกเว้น IP ที่ไม่มีเครื่อง ส่วนคำว่า TTL ปรากฏเฉพาะเมื่อมีเครื่องอยู่จริง ผมจึงเลือกใช้ TTL เป็นตัวตรวจสอบว่าเครื่องออนไลน์หรือไม่ การทดลองครั้งนี้ทำให้ผมเข้าใจว่าไม่ควรเชื่อตัวบอกผลเพียงอย่างเดียว แต่ต้องทดสอบกับกรณีจริงหลายแบบ จึงจะหาสาเหตุของปัญหาและแก้ได้ตรงจุด</p>
+                    </li>
+                    <li class="card sop-goal">
+                        <span class="sop-num">5</span>
+                        <h3>ทำไมต้องคณะเทคโนโลยีสารสนเทศ สจล.</h3>
+                        <p>แต่ผมรู้ว่าความรู้ที่มีตอนนี้ยังเป็นเพียงพื้นฐานที่เรียนรู้ด้วยตัวเองผ่าน AI ผมจึงอยากเข้าศึกษาที่คณะเทคโนโลยีสารสนเทศ สาขาเทคโนโลยีสารสนเทศ สถาบันเทคโนโลยีพระจอมเกล้าเจ้าคุณทหารลาดกระบัง เพราะหลักสูตรมีวิชาอย่าง Communication Network Infrastructure และ Cybersecurity Fundamental ที่จะช่วยให้ผมเข้าใจว่าเครือข่ายที่ผมเคยสแกนนั้นทำงานอย่างไร และจะดูแลให้ปลอดภัยได้อย่างไร นอกจากนี้ การได้เลือกชุดวิชาในชั้นปีที่ 3 อย่าง IT Infrastructure หรือ Multimedia for Interactive Media, Web and Game ยังเปิดโอกาสให้ผมต่อยอดได้ทั้งด้านเครือข่ายและการสร้างเกมที่ผมสนใจ ซึ่งผมตั้งใจจะใช้ช่วงสองปีแรกค้นหาว่าตัวเองถนัดด้านใดมากที่สุด</p>
+                        <p class="sop-sub">วิชาที่อยากเรียน</p>
+                        <ul class="sop-courses">
+                            <li>Communication Network Infrastructure</li>
+                            <li>Cybersecurity Fundamental</li>
+                            <li>IT Infrastructure <small>(ชุดวิชาปี 3)</small></li>
+                            <li>Multimedia for Interactive Media, Web and Game <small>(ชุดวิชาปี 3)</small></li>
+                        </ul>
+                        <p class="sop-quote">ผมตั้งใจจะใช้โอกาสนี้เรียนรู้ให้เข้าใจลึกกว่าการพึ่งพา AI และนำความรู้ไปสร้างผลงานที่ผมอธิบายได้ทุกส่วนด้วยตัวเอง</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+        <!-- ===== จบ SOP ===== -->
+
+        <!-- ===== Projects ===== -->
+        <section id="projects" class="section section-alt">
+            <div class="container">
+                <div class="section-head">
+                    <p class="eyebrow">Projects</p>
+                    <h2>ผลงาน</h2>
+                    <p class="section-desc">รวบรวมผลงานที่ได้จัดทำ คลิกที่ผลงานเพื่อดูรายละเอียด</p>
+                </div>
+
+                <div class="filters" id="filters"></div>
+                <div class="project-grid" id="project-grid"></div>
+            </div>
+        </section>
+
+        <!-- ===== Certificates ===== -->
+        <section id="certificates" class="section">
+            <div class="container">
+                <div class="section-head">
+                    <p class="eyebrow">Certificates</p>
+                    <h2>เกียรติบัตรและรางวัล</h2>
+                </div>
+                <!-- การเรียนรู้และการนำไปใช้ -->
+                <div class="card learning">
+                    <h3>การเรียนรู้ด้าน AI และการนำไปใช้จริง</h3>
+                    <p class="learning-intro">
+                        ผมสำเร็จหลักสูตรด้าน AI แบบออนไลน์ 2 หลักสูตร หลักสูตรแรกคือ
+                        <strong>"อุ่นใจไซเบอร์ AI Literacy: MY AI BUDDY สนุกกับโลกใหม่ มี AI เป็นเพื่อนคู่คิด"</strong> (15 ชั่วโมง)
+                        จัดโดยกระทรวงการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรม จุฬาลงกรณ์มหาวิทยาลัย และ AIS เมื่อเดือนเมษายน 2569
+                        ซึ่งสอนการใช้ AI อย่างปลอดภัยและมีจริยธรรม หลักสูตรที่สองคือ
+                        <strong>Google AI Professional Certificate</strong> ของ Google ผ่าน Coursera จำนวน 7 รายวิชา เมื่อเดือนกรกฎาคม 2569
+                        ซึ่งสอนการเขียน Prompt อย่างเป็นระบบ การตรวจสอบผลลัพธ์ของ AI และการใช้ AI สร้างแอป
+                    </p>
+
+                    <p class="learning-lead">ผมนำความรู้จากทั้งสองหลักสูตรมาใช้ในผลงานจริง</p>
+                    <ol class="apply-list">
+                        <li>
+                            <span class="apply-source">Google AI</span>
+                            <h4>การเขียน Prompt อย่างเป็นระบบ</h4>
+                            <p>ใช้เขียนบทครู (system prompt) ให้ NPC ครูวิชาการในแมพ Roblox และใช้ตั้งกฎให้ AI ที่สอนผมเขียนโค้ดห้ามเฉลยคำตอบแต่ให้ใบ้แทน</p>
+                        </li>
+                        <li>
+                            <span class="apply-source">Google AI</span>
+                            <h4>การตรวจสอบผลลัพธ์ของ AI</h4>
+                            <p>นำมาใช้ทดสอบว่า NPC หลุดบทหรือไม่ 10 เคส จนพบว่า AI ยังเฉลยโจทย์ที่มองว่าง่าย จึงแก้กฎให้ชัดขึ้น</p>
+                        </li>
+                        <li>
+                            <span class="apply-source">MY AI BUDDY</span>
+                            <h4>การใช้ AI อย่างปลอดภัย</h4>
+                            <p>ทำให้ผมเก็บ API key ไว้ใน Secrets กรองคำตอบก่อนแสดงให้ผู้เล่นเห็น และเลือกไม่เผยแพร่เกมเพราะติดเรื่องนโยบายอายุของ Roblox</p>
+                        </li>
+                    </ol>
+                    <button type="button" class="btn btn-outline learning-btn" data-open-project="1">ดูผลงาน H2O ที่นำความรู้ไปใช้ →</button>
+                </div>
+
+                <p class="section-desc cert-desc">คลิกที่เกียรติบัตรเพื่อดูภาพขนาดเต็ม</p>
+                <div class="cert-grid cert-featured" id="cert-featured"></div>
+
+                <h3 class="cert-subhead" id="cert-other-head">เกียรติบัตรเพิ่มเติม</h3>
+                <div class="cert-other" id="cert-other"></div>
+            </div>
+        </section>
+
+        <!-- ===== [PDF] กิจกรรม + งานอดิเรก: ลบทั้งบล็อกนี้ได้ ===== -->
+        <section id="activities" class="section section-activities">
+            <div class="container">
+                <div class="section-head">
+                    <p class="eyebrow">Activities</p>
+                    <h2>กิจกรรมและงานอดิเรก</h2>
+                    <p class="section-desc">คลิกที่รูปเพื่อดูภาพขนาดเต็ม</p>
+                </div>
+
+                <div class="act-grid">
+                    <article class="card act-card">
+                        <div class="act-photos">
+                            <button type="button" data-zoom="images/activity-openhouse-1.jpg" aria-label="ดูภาพขนาดเต็ม"><img src="images/activity-openhouse-1.jpg" alt="ทดลองใช้อุปกรณ์ในห้องปฏิบัติการระหว่างงาน Open House" loading="lazy"></button>
+                            <button type="button" data-zoom="images/activity-openhouse-2.jpg" aria-label="ดูภาพขนาดเต็ม"><img src="images/activity-openhouse-2.jpg" alt="ทดลองใช้อุปกรณ์ในห้องปฏิบัติการระหว่างงาน Open House" loading="lazy"></button>
+                        </div>
+                        <div class="act-info">
+                            <span class="act-tag">ทัศนศึกษา</span>
+                            <h3>Open House สถาบันเทคโนโลยีพระจอมเกล้าเจ้าคุณทหารลาดกระบัง</h3>
+                        </div>
+                    </article>
+
+                    <article class="card act-card">
+                        <div class="act-photos">
+                            <button type="button" data-zoom="images/activity-scifair-1.jpg" aria-label="ดูภาพขนาดเต็ม"><img src="images/activity-scifair-1.jpg" alt="ชมบูธหุ่นยนต์ในงานมหกรรมวิทยาศาสตร์และเทคโนโลยีแห่งชาติ" loading="lazy"></button>
+                            <button type="button" data-zoom="images/activity-scifair-2.jpg" aria-label="ดูภาพขนาดเต็ม"><img src="images/activity-scifair-2.jpg" alt="ทดลองเล่นบูธหุ่นยนต์ในงานมหกรรมวิทยาศาสตร์และเทคโนโลยีแห่งชาติ" loading="lazy"></button>
+                        </div>
+                        <div class="act-info">
+                            <span class="act-tag">ทัศนศึกษา · 2569</span>
+                            <h3>มหกรรมวิทยาศาสตร์และเทคโนโลยีแห่งชาติ ประจำปี 2569</h3>
+                        </div>
+                    </article>
+
+                    <article class="card act-card">
+                        <div class="act-photos">
+                            <button type="button" data-zoom="images/activity-traffic-1.jpg" aria-label="ดูภาพขนาดเต็ม"><img src="images/activity-traffic-1.jpg" alt="ร่วมกิจกรรมจิตอาสาจราจรกับเพื่อน" loading="lazy"></button>
+                            <button type="button" data-zoom="images/activity-traffic-2.jpg" aria-label="ดูภาพขนาดเต็ม"><img src="images/activity-traffic-2.jpg" alt="ร่วมกิจกรรมจิตอาสาจราจรหน้าโรงเรียนราชดำริ" loading="lazy"></button>
+                        </div>
+                        <div class="act-info">
+                            <span class="act-tag">จิตอาสา</span>
+                            <h3>กิจกรรมจิตอาสาจราจร</h3>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="hobby-grid">
+                    <div class="card">
+                        <h3>งานอดิเรก</h3>
+                        <ul class="hobby-list">
+                            <li>วาดรูป</li>
+                            <li>ฟังเพลง</li>
+                            <li>เล่นเกม</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>ความสามารถ</h3>
+                        <ul class="hobby-list">
+                            <li>ทักษะคอมพิวเตอร์เบื้องต้น</li>
+                            <li>การออกแบบ</li>
+                            <li>ตัดต่อวิดีโอ / ภาพ</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ===== จบกิจกรรม ===== -->
+
+        <!-- ===== Contact ===== -->
+        <section id="contact" class="section section-alt">
+            <div class="container">
+                <div class="section-head">
+                    <p class="eyebrow">Contact</p>
+                    <h2>ช่องทางติดต่อ</h2>
+                </div>
+                <div class="contact-grid">
+                    <a class="card contact-card" href="mailto:pelw.tba@gmail.com">
+                        <span class="contact-label">อีเมล</span>
+                        <span class="contact-value">pelw.tba@gmail.com</span>
+                    </a>
+                    <a class="card contact-card" href="tel:0829903320">
+                        <span class="contact-label">โทรศัพท์</span>
+                        <span class="contact-value">082-990-3320</span>
+                    </a>
+                    <a class="card contact-card" href="https://github.com/the01111000-collab" target="_blank" rel="noopener">
+                        <span class="contact-label">GitHub</span>
+                        <span class="contact-value">github.com/the01111000-collab</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== ป๊อปอัพรายละเอียดผลงาน ===== -->
+    <dialog id="project-dialog" class="project-dialog">
+        <button class="dialog-close" aria-label="ปิด">&times;</button>
+
+        <div class="gallery">
+            <div class="gallery-main" id="gallery-main"></div>
+            <button class="gallery-nav prev" id="gallery-prev" aria-label="รูปก่อนหน้า">&#8249;</button>
+            <button class="gallery-nav next" id="gallery-next" aria-label="รูปถัดไป">&#8250;</button>
+        </div>
+        <p class="gallery-caption" id="gallery-caption"></p>
+        <div class="gallery-thumbs" id="gallery-thumbs"></div>
+
+        <div class="dialog-body">
+            <p class="eyebrow" id="dialog-meta"></p>
+            <h3 id="dialog-title"></h3>
+            <p class="dialog-subtitle" id="dialog-subtitle"></p>
+            <div class="highlights" id="dialog-highlights"></div>
+            <div class="dialog-desc" id="dialog-desc"></div>
+            <p class="dialog-note" id="dialog-note"><strong>หมายเหตุ</strong><span></span></p>
+            <ul class="tags" id="dialog-tags"></ul>
+
+            <div class="dialog-footer">
+                <a class="btn btn-primary" id="dialog-link" href="#" target="_blank" rel="noopener">ดูโค้ดบน GitHub ↗</a>
+                <figure class="dialog-qr" id="dialog-qr">
+                    <img src="" alt="QR Code ไปยัง GitHub">
+                    <figcaption>สแกนเพื่อดูโค้ด</figcaption>
+                </figure>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- ===== ป๊อปอัพเกียรติบัตร ===== -->
+    <dialog id="cert-dialog" class="project-dialog cert-dialog">
+        <button class="dialog-close" aria-label="ปิด">&times;</button>
+        <img id="cert-dialog-img" class="cert-dialog-img" src="" alt="">
+        <div class="dialog-body">
+            <h3 id="cert-dialog-title"></h3>
+            <p id="cert-dialog-issuer"></p>
+            <a class="btn btn-outline" id="cert-dialog-verify" href="#" target="_blank" rel="noopener">ตรวจสอบใบรับรอง ↗</a>
+        </div>
+    </dialog>
+
+    <!-- เอฟเฟกต์พลุตอนคลิกตัวละคร -->
+    <canvas id="fx" aria-hidden="true"></canvas>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <p>&copy; <span id="year">2026</span> ifolio KMITL. All rights reserved.</p>
+            <a href="#home">กลับขึ้นด้านบน ↑</a>
+        </div>
+    </footer>
+
+</body>
+</html>
